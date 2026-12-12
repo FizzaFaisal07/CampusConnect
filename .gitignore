@@ -1,0 +1,27 @@
+
+# Visual Studio
+.vs/
+*.user
+*.suo
+
+# Build folders
+bin/
+obj/
+
+# Build output
+[Dd]ebug/
+[Rr]elease/
+x64/
+x86/
+
+# Temporary files
+*.log
+*.tmp
+
+# User-specific files
+*.csproj.user
+
+# Environment and secrets
+.env
+.env.*
+!.env.example

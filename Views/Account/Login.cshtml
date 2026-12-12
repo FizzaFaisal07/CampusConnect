@@ -1,0 +1,53 @@
+﻿@model CampusConnect.ViewModels.LoginViewModel
+@{
+    ViewData["Title"] = "Login";
+}
+
+<div class="auth-wrapper">
+    <div class="auth-card">
+        <span class="auth-badge">Welcome back</span>
+        <h2>Sign in to CampusConnect</h2>
+        <p class="auth-subtitle">Use your university account to continue.</p>
+
+        <form asp-action="Login" method="post" novalidate>
+            @Html.AntiForgeryToken()
+            <input type="hidden" asp-for="ReturnUrl" />
+
+            <div asp-validation-summary="ModelOnly" class="validation-summary"></div>
+
+            <div class="mb-3">
+                <label asp-for="UserName" class="form-label"></label>
+                <input asp-for="UserName" class="form-control"
+                       placeholder="Enter your username" autofocus />
+                <span asp-validation-for="UserName" class="field-error"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Password" class="form-label"></label>
+                <div class="input-group">
+                    <input asp-for="Password" id="loginPassword" class="form-control"
+                           placeholder="Enter your password" />
+                    <button type="button" class="btn btn-outline-secondary toggle-password"
+                            data-target="loginPassword" tabindex="-1">
+                        <i class="bi bi-eye"></i>
+                    </button>
+                </div>
+                <span asp-validation-for="Password" class="field-error"></span>
+            </div>
+
+            <button type="submit" class="btn btn-primary mt-2">Login</button>
+        </form>
+
+        <div class="auth-footer">
+            New here? <a asp-action="Register">Create a student account</a>
+        </div>
+
+        <div class="auth-footer" style="margin-top:8px; font-size:0.8rem; color:#94a3b8;">
+            Admin: <code>admin / admin123</code> &nbsp;·&nbsp; Student: <code>student1 / pass123</code>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
